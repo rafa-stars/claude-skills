@@ -11,7 +11,9 @@ commands/
 ├── sns-debug/            # SNS Bot障害調査
 ├── neta-extract/         # ①会話からノウハウ（判断ネタ）を抽出して台帳へ
 ├── neta-to-draft/        # ②台帳のネタをXスレッド・note原稿へ変換
-└── sns-draft-post/       # ③完成原稿をブラウザ操作で下書き保存
+├── sns-draft-post/       # ③完成原稿をブラウザ操作で下書き保存
+├── saas-mcp-verify/      # SaaS・MCPを自分のテナントで安全に実機検証して記録
+└── x-bookmark-article/   # 検証記録をX長文記事（保存される型）に書き起こす
 ```
 
 ## 発信パイプライン（neta-extract → neta-to-draft → sns-draft-post）
@@ -27,6 +29,9 @@ commands/
   ↓ sns-draft-post
 X・noteの下書き → 承認 → 公開 → 投稿ログ.md
 ```
+
+検証もの（SaaS・MCPの実機検証）は `saas-mcp-verify` でレポートを作り、
+長文記事にする場合は `x-bookmark-article`（5ポストのスレッドは `neta-to-draft`）。
 
 参照する設定ファイルは `C:\Users\takes\Downloads\` 配下。
 
@@ -51,7 +56,7 @@ claude.ai のチャットから抽出する場合、Claude Code のスキルは�
 git clone https://github.com/rafa-stars/claude-skills.git C:/Users/<user>/dev/claude-skills
 
 # 2. シンボリックリンク作成（PowerShell管理者権限）
-foreach ($skill in @("cross-review", "github-secrets-setup", "sns-debug", "neta-extract", "neta-to-draft", "sns-draft-post")) {
+foreach ($skill in @("cross-review", "github-secrets-setup", "sns-debug", "neta-extract", "neta-to-draft", "sns-draft-post", "saas-mcp-verify", "x-bookmark-article")) {
     New-Item -ItemType Junction -Path "$env:USERPROFILE\.claude\commands\$skill" -Target "C:\Users\<user>\dev\claude-skills\commands\$skill"
 }
 ```
